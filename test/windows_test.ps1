@@ -123,13 +123,13 @@ try {
 
     Send-Key $KeyEsc 100
     Save-Picture '5_esc'
-    Send-Click 640 372
+    Send-Click 640 350
     Wait-Client 'ВСЕ ПРОШЛО'
     Save-Picture '6_menu_again'
     if (-not $client.WaitForExit(10000) -or $client.ExitCode -ne 0) { throw 'Второй игрок завершился с ошибкой' }
 
     # Кнопка "Выход" должна закрыть игру.
-    Send-Click 640 467
+    Send-Click 640 470
     if (-not $game.WaitForExit(10000)) { throw 'Кнопка "Выход" не закрыла игру' }
     Write-Host "Игра закрылась, код $($game.ExitCode)"
 }
