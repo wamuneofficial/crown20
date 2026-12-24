@@ -30,10 +30,10 @@ jobs:
           curl -fsSLO --retry 3 "$RELEASE/SHA512-SUMS.txt"
           wait
           grep -E ' Godot_v4.8-stable_(win64.exe.zip|export_templates.tpz)$' SHA512-SUMS.txt | sha512sum -c -
-          unzip -q Godot_v4.8-stable_win64.exe.zip
-          templates="$APPDATA/Godot/export_templates/4.8.stable"
-          mkdir -p "$templates"
-          unzip -qj Godot_v4.8-stable_export_templates.tpz templates/windows_release_x86_64.exe -d "$templates"
+          7z x -bso0 Godot_v4.8-stable_win64.exe.zip
+          7z e -bso0 Godot_v4.8-stable_export_templates.tpz templates/windows_release_x86_64.exe \
+            "-o$APPDATA/Godot/export_templates/4.8.stable"
+          ls -l "$APPDATA/Godot/export_templates/4.8.stable"
 
       - name: Открыть проект
         run: '"$GODOT" --headless --import --path .'
