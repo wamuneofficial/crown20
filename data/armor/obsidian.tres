@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/armor_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Магический обсидиан"
+cost = 4
+protection = 18.0
+speed_change = -8.0
+color = Color(0.294118, 0.180392, 0.513725, 1)

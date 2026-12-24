@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="MapData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/map_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Лес с рекой"
+floor_color = Color(0.309804, 0.419608, 0.227451, 1)
+layout = "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+T......................~~~~............T
+T...TT.....T......T....~~~~...TT....T..T
+T...T......T...T......~~~~.....T.......T
+T.......T......T..T...~~~~..T......T...T
+T.......T...T........~~~~...TT....TT...T
+T..TT.......T...T....~~~~T......T......T
+T...T....T......T...~~~~.T....T.T...T..T
+T......T.T...TT.....~~~~...T..T...T....T
+TBB..T.....T.......~~~~.T..T......T..RRT
+TBB..T..T......TT..~~~~.T......T.....RRT
+TBB.....T...T.....~~~~......T....T...RRT
+TBB...T....T......~~~~.....T...T.....RRT
+TBB.....T......T.~~~~..TT......T..T..RRT
+TBB..T......T..T.~~~~.......T.....T..RRT
+T....T...T..T...~~~~.....TT...T.T......T
+T..T...T.T....T.~~~~...T......T....T...T
+T......T......T~~~~....T...T.......TT..T
+T...TT....TT...~~~~........T...T.......T
+T...T......T..~~~~...T..T......T.......T
+T.......T.....~~~~......T...T......T...T
+T..T....TT...~~~~....T......T.....TT...T
+T............~~~~......................T
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"

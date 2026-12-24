@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ArrowData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/arrow_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Огненные стрелы"
+cost = 2
+pack_size = 5
+effect_damage = 12.0
+effect_duration = 4.0
+is_extinguished_by_water = true
+color = Color(1, 0.54902, 0, 1)

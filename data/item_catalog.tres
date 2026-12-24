@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ItemCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_catalog.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/data/armor_data.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/data/arrow_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/weapons/dagger.tres" id="weapons_dagger"]
+[ext_resource type="Resource" path="res://data/weapons/sword.tres" id="weapons_sword"]
+[ext_resource type="Resource" path="res://data/weapons/spear.tres" id="weapons_spear"]
+[ext_resource type="Resource" path="res://data/weapons/axe.tres" id="weapons_axe"]
+[ext_resource type="Resource" path="res://data/weapons/bow.tres" id="weapons_bow"]
+[ext_resource type="Resource" path="res://data/weapons/crossbow.tres" id="weapons_crossbow"]
+[ext_resource type="Resource" path="res://data/armor/cardboard.tres" id="armor_cardboard"]
+[ext_resource type="Resource" path="res://data/armor/leather.tres" id="armor_leather"]
+[ext_resource type="Resource" path="res://data/armor/iron.tres" id="armor_iron"]
+[ext_resource type="Resource" path="res://data/armor/obsidian.tres" id="armor_obsidian"]
+[ext_resource type="Resource" path="res://data/arrows/normal.tres" id="arrows_normal"]
+[ext_resource type="Resource" path="res://data/arrows/fire.tres" id="arrows_fire"]
+[ext_resource type="Resource" path="res://data/arrows/poison.tres" id="arrows_poison"]
+[ext_resource type="Resource" path="res://data/shield.tres" id="shield"]
+[ext_resource type="Resource" path="res://data/potion.tres" id="potion"]
+[ext_resource type="Resource" path="res://data/smoke_bomb.tres" id="smoke_bomb"]
+
+[resource]
+script = ExtResource("1")
+weapons = Array[ExtResource("2")]([ExtResource("weapons_dagger"), ExtResource("weapons_sword"), ExtResource("weapons_spear"), ExtResource("weapons_axe"), ExtResource("weapons_bow"), ExtResource("weapons_crossbow")])
+armor = Array[ExtResource("3")]([ExtResource("armor_cardboard"), ExtResource("armor_leather"), ExtResource("armor_iron"), ExtResource("armor_obsidian")])
+arrows = Array[ExtResource("4")]([ExtResource("arrows_normal"), ExtResource("arrows_fire"), ExtResource("arrows_poison")])
+shield = ExtResource("shield")
+potion = ExtResource("potion")
+smoke_bomb = ExtResource("smoke_bomb")

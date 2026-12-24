@@ -1,0 +1,66 @@
+name: Сборка и проверка на Windows
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      RELEASE: https://github.com/godotengine/godot/releases/download/4.8-stable
+      GODOT: ${{ github.workspace }}\build\godot\Godot_v4.8-stable_win64_console.exe
+      PYTHONUTF8: 1
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Скачать Godot 4.8 и шаблон экспорта
+        run: |
+          mkdir -p build/godot && cd build/godot
+          for file in win64.exe.zip export_templates.tpz; do
+            curl -fsSLO --retry 3 "$RELEASE/Godot_v4.8-stable_$file" &
+          done
+          curl -fsSLO --retry 3 "$RELEASE/SHA512-SUMS.txt"
+          wait
+          grep -E ' Godot_v4.8-stable_(win64.exe.zip|export_templates.tpz)$' SHA512-SUMS.txt | sha512sum -c -
+          unzip -q Godot_v4.8-stable_win64.exe.zip
+          templates="$APPDATA/Godot/export_templates/4.8.stable"
+          mkdir -p "$templates"
+          unzip -qj Godot_v4.8-stable_export_templates.tpz templates/windows_release_x86_64.exe -d "$templates"
+
+      - name: Открыть проект
+        run: '"$GODOT" --headless --import --path .'
+
+      - name: Проверить правила боя
+        run: '"$GODOT" --headless --path . --script res://test/game_test.gd'
+
+      - name: Собрать crown20.exe
+        run: |
+          "$GODOT" --headless --path . --export-release "Windows Desktop" build/crown20.exe
+          ls -l build
+          test -f build/crown20.exe && test ! -f build/crown20.pck
+
+      - name: Сыграть в crown20.exe
+        shell: pwsh
+        run: ./test/windows_test.ps1 -Exe "$PWD\build\crown20.exe" -Godot $env:GODOT -Output "$PWD\build\check"
+
+      - name: Сохранить снимки и журналы
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: check
+          path: build/check
+
+      - name: Сохранить crown20.exe
+        uses: actions/upload-artifact@v7
+        with:
+          name: crown20-windows
+          path: build/crown20.exe
+          if-no-files-found: error

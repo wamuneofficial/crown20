@@ -1,0 +1,184 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main/main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/map/map.gd" id="2"]
+[ext_resource type="Resource" path="res://data/maps/castle.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/arrow/arrow_spawner.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/map/player_camera.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/lobby/lobby.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/battle/battle.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/ui/score_table.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/ui/build_screen.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/ui/lobby_screen.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/smoke/smoke_spawner.gd" id="smoke"]
+[ext_resource type="Script" path="res://scripts/data/map_data.gd" id="mapdata"]
+[ext_resource type="Resource" path="res://data/maps/forest.tres" id="forest"]
+[ext_resource type="Resource" path="res://data/maps/village.tres" id="village"]
+[ext_resource type="Script" path="res://scripts/crown/crown.gd" id="crown"]
+[ext_resource type="Script" path="res://scripts/audio/sounds.gd" id="sounds"]
+[ext_resource type="Script" path="res://scripts/ui/esc_window.gd" id="esc"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Map" type="Node2D" parent="."]
+script = ExtResource("2")
+maps = Array[ExtResource("mapdata")]([ExtResource("3"), ExtResource("forest"), ExtResource("village")])
+
+[node name="Players" type="Node2D" parent="."]
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://scenes/player/player.tscn")
+spawn_path = NodePath("../Players")
+
+[node name="Arrows" type="Node2D" parent="."]
+
+[node name="ArrowSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Arrows")
+script = ExtResource("4")
+
+[node name="Crown" type="Node2D" parent="."]
+script = ExtResource("crown")
+
+[node name="Smokes" type="Node2D" parent="."]
+
+[node name="SmokeSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Smokes")
+script = ExtResource("smoke")
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("5")
+
+[node name="Lobby" type="Node" parent="."]
+script = ExtResource("6")
+
+[node name="Battle" type="Node" parent="."]
+script = ExtResource("7")
+
+[node name="Sounds" type="Node" parent="."]
+script = ExtResource("sounds")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("8")
+
+[node name="ItemsLabel" type="Label" parent="Hud"]
+offset_left = 40.0
+offset_top = 650.0
+offset_right = 340.0
+offset_bottom = 696.0
+
+[node name="MatchLabel" type="Label" parent="Hud"]
+offset_left = 520.0
+offset_top = 2.0
+offset_right = 760.0
+offset_bottom = 48.0
+
+[node name="ScoreTable" type="CanvasLayer" parent="."]
+script = ExtResource("9")
+
+[node name="Panel" type="PanelContainer" parent="ScoreTable"]
+offset_left = 440.0
+offset_top = 60.0
+offset_right = 840.0
+offset_bottom = 100.0
+
+[node name="ScoreLabel" type="Label" parent="ScoreTable/Panel"]
+
+[node name="BuildScreen" type="CanvasLayer" parent="."]
+script = ExtResource("10")
+
+[node name="Panel" type="PanelContainer" parent="BuildScreen"]
+offset_left = 400.0
+offset_top = 50.0
+offset_right = 880.0
+offset_bottom = 650.0
+
+[node name="Box" type="VBoxContainer" parent="BuildScreen/Panel"]
+
+[node name="PointsLabel" type="Label" parent="BuildScreen/Panel/Box"]
+
+[node name="Items" type="VBoxContainer" parent="BuildScreen/Panel/Box"]
+
+[node name="ReadyButton" type="Button" parent="BuildScreen/Panel/Box"]
+text = "Готово"
+
+[node name="StatusLabel" type="Label" parent="BuildScreen/Panel/Box"]
+
+[node name="LobbyScreen" type="CanvasLayer" parent="."]
+script = ExtResource("11")
+
+[node name="Panel" type="PanelContainer" parent="LobbyScreen"]
+offset_left = 200.0
+offset_top = 10.0
+offset_right = 1080.0
+offset_bottom = 610.0
+
+[node name="Box" type="VBoxContainer" parent="LobbyScreen/Panel"]
+
+[node name="Menu" type="CanvasLayer" parent="."]
+
+[node name="Background" type="ColorRect" parent="Menu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Box" type="VBoxContainer" parent="Menu"]
+offset_left = 440.0
+offset_top = 110.0
+offset_right = 840.0
+offset_bottom = 610.0
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Menu/Box"]
+theme_override_colors/font_color = Color(1, 0.843137, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Корона за двадцать"
+horizontal_alignment = 1
+
+[node name="NameEdit" type="LineEdit" parent="Menu/Box"]
+placeholder_text = "Ваше имя"
+
+[node name="HostButton" type="Button" parent="Menu/Box"]
+text = "Создать игру"
+
+[node name="AddressEdit" type="LineEdit" parent="Menu/Box"]
+text = "127.0.0.1"
+
+[node name="PasswordEdit" type="LineEdit" parent="Menu/Box"]
+placeholder_text = "Пароль, если есть"
+
+[node name="JoinButton" type="Button" parent="Menu/Box"]
+text = "Войти"
+
+[node name="VolumeLabel" type="Label" parent="Menu/Box"]
+text = "Громкость"
+
+[node name="VolumeSlider" type="HSlider" parent="Menu/Box"]
+value = 100.0
+
+[node name="ExitButton" type="Button" parent="Menu/Box"]
+text = "Выход"
+
+[node name="StatusLabel" type="Label" parent="Menu/Box"]
+horizontal_alignment = 1
+
+[node name="EscWindow" type="CanvasLayer" parent="."]
+script = ExtResource("esc")
+
+[node name="Panel" type="PanelContainer" parent="EscWindow"]
+offset_left = 490.0
+offset_top = 300.0
+offset_right = 790.0
+offset_bottom = 400.0
+
+[node name="Box" type="VBoxContainer" parent="EscWindow/Panel"]
+
+[node name="ContinueButton" type="Button" parent="EscWindow/Panel/Box"]
+text = "Продолжить"
+
+[node name="LeaveButton" type="Button" parent="EscWindow/Panel/Box"]
+text = "Выйти в меню"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ArrowData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/arrow_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Ядовитые стрелы"
+cost = 3
+pack_size = 5
+effect_damage = 20.0
+effect_duration = 10.0
+effect_ignores_armor = true
+color = Color(0.6, 0.196078, 0.8, 1)

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/armor_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Железо"
+cost = 3
+protection = 13.0
+speed_change = -5.0
+color = Color(0.721569, 0.745098, 0.776471, 1)

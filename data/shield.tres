@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ShieldData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shield_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Щит"
+cost = 3
+durability = 100.0
+block_angle = 120.0
